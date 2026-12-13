@@ -23,7 +23,13 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
 
       - name: Extract source
-        run: unzip -o ShatranjBartar_AndroidStudio_1.0.0.zip -d project
+        run: |
+          zipfile=$(find . -type f -iname "*.zip" -print -quit)
+          if [ -z "$zipfile" ]; then
+            echo "Source ZIP not uploaded"
+            exit 1
+          fi
+          unzip -o "$zipfile" -d project
 
       - name: Build APK
         working-directory: project
