@@ -1,4 +1,4 @@
-name: Build Shatranj Bartar APK
+name: Build Shatranj Bartar 2
 
 on:
   workflow_dispatch:
@@ -23,20 +23,14 @@ jobs:
         run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
 
       - name: Extract source
-        run: |
-          zipfile=$(find . -type f -iname "*.zip" -print -quit)
-          if [ -z "$zipfile" ]; then
-            echo "Source ZIP not uploaded"
-            exit 1
-          fi
-          unzip -o "$zipfile" -d project
+        run: unzip -o ShatranjBartar_AndroidStudio_2.0.0.zip -d project
 
-      - name: Build APK
+      - name: Build unsigned APK
         working-directory: project
         run: bash gradlew --no-daemon :app:assembleRelease
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ShatranjBartar-APK
-          path: project/app/build/outputs/apk/release/*.apk
+          name: ShatranjBartar-2-Unsigned-APK
+          path: project/app/build/outputs/apk/release/*-unsigned.apk
           if-no-files-found: error
